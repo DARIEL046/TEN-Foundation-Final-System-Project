@@ -154,6 +154,11 @@ const TraineeFormContainer = ({ mode, programs = [], onSubmit, onNavigate }) => 
                 <span>
                   {p.programName}
                   {p.schedule && <small> ({p.schedule})</small>}
+                  {p.description && (
+                    <small style={{ display: "block", fontWeight: "normal", marginTop: 4 }}>
+                      {p.description}
+                    </small>
+                  )}
                 </span>
               </label>
             ))}
@@ -167,6 +172,18 @@ const TraineeFormContainer = ({ mode, programs = [], onSubmit, onNavigate }) => 
               onChange={(e) => setFile(e.target.files[0] || null)}
             />
             <small>PDF, JPG, PNG, DOC or DOCX. Up to 5 MB.</small>
+                        {file && (
+              <button
+                type="button"
+                className="danger-btn"
+                onClick={() => {
+                  setFile(null);
+                  setFileKey((k) => k + 1);
+                }}
+              >
+                Remove file
+              </button>
+            )}
           </>
         )}
 
